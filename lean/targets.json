@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-010251-13A0-agyingi-gaba-2026-problem-8-6-converse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T\\colon X\\to X$ be a nonexpansive self-map of a bounded $q$-hyperconvex $T_0$ quasi-metric space $(X,d)$. If $\\operatorname{Fix}(T)=\\{x\\in X:T(x)=x\\}$ is a complete sublattice of the ambient specialization order, must $\\operatorname{Fix}(T)$ be $q$-admissible in $X$?",
+          "title": "Ambient q-admissibility of fixed complete sublattices (Agyingi–Gaba Problem 8.6)",
+          "value": "The converse asks whether closure under ambient meets and joins forces a fixed point set to be describable by constraints on its directed distances to ambient centers."
+        },
+        "zh": {
+          "statement": "设 $T\\colon X\\to X$ 是有界 $q$-超凸 $T_0$ 拟度量空间 $(X,d)$ 上的非扩张自映射。若不动点集 $\\operatorname{Fix}(T)=\\{x\\in X:T(x)=x\\}$ 是环境特化序的完备子格，它在 $X$ 中是否必为 $q$-可容许集？",
+          "title": "不动点集为环境完备子格时的 q-可容许性（Agyingi–Gaba 问题 8.6）",
+          "value": "逆命题询问，不动点集若对环境中的上确界和下确界封闭，能否由它与环境中心之间的有向距离约束刻画。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Collins Amburo Agyingi",
+          "Yaé Ulrich Gaba"
+        ],
+        "locator": "arXiv:2611.32417v2, §8, printed p. 18, Problem 8.6, last paragraph (“The converse is open.”). See §2 for equation (1) and §3 for Proposition 3.11.",
+        "path": "README.md",
+        "prior_credit": "Agyingi and Gaba pose the converse and give the coordinate-swap fixed set in Example 4.9. TrureTuring’s written refutation derives that every ambient double ball containing both diagonal corners contains the whole square. The pinned dossier, Blueprint and Lean formalization are attributed to Codex in Git history, including commit 6998fdad9f6779202587a218a0f662f1c2057036. The Lean theorem problem8_6_converse_false refutes the universal implication with the same example.",
+        "revision": "8f919140e281c90a9ec51a473d3423648d5b4ac7",
+        "sha256": "d7cfc793b6a825dd244dc479904c0768d0362f5260c3cafe99723f6224ebc8f9"
+      },
+      "state": "preparing",
+      "target_digest": "c6e3c3dac7482daa53571b865cd5b624384c8fbdb2689d30cacd570165c8af9c"
+    }
+  }
 }
