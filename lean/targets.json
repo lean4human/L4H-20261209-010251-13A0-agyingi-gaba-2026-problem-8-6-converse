@@ -24,6 +24,30 @@
           "value": "逆命题询问，不动点集若对环境中的上确界和下确界封闭，能否由它与环境中心之间的有向距离约束刻画。"
         }
       },
+      "review": {
+        "boundary_cases": "Equation (1) explicitly allows the empty family. An empty admissibility intersection is all of X. Empty lattice operations give the ambient bottom and top. They are both fixed by the coordinate swap, so the same witness refutes the question with only nonempty closure as well.",
+        "correspondence": {
+          "conclusion": "The proposed conclusion is that the fixed set itself equals an intersection of double balls centered in the original carrier, with nonnegative radii for both distance directions.",
+          "correspondence": "The freeze retains boundedness, the directed distance laws, the equivalence of zero distance with the lattice order, arbitrary compatible ball families, a nonexpansive self-map, ambient closure of the fixed set, and the necessity direction. Corollary 3.5 supplies the complete lattice structure used in Lean.",
+          "definitions": "The specialization order is the zero relation of the directed distance. Equation (1) uses two independent radii and a compatibility inequality for every ordered pair. The fixed set is the set of points satisfying T(x) = x. Admissibility is an intersection of ambient double balls.",
+          "hypotheses": "The carrier is a bounded q-hyperconvex T₀ quasi-metric space, its order is the specialization order, and T is a nonexpansive self-map. The fixed set is required to contain the ambient suprema and infima of its subsets, with the empty subset included by the stated convention.",
+          "reviewer": "site-review-yI4na0dsTRzz5iMgSt2C-6sk4iS1nNRxXnM8n6CLTwo",
+          "scope": "The target records the last-paragraph implication, with a Type 0 carrier and explicit closure under empty meets and joins. The directed square supplies a counterexample for both this convention and closure under nonempty subsets as in Proposition 3.11. The classification question in the numbered paragraph has a separate scope.",
+          "source_statement": "Agyingi and Gaba ask in the paragraph after Problem 8.6, arXiv v2 p. 18, whether the sufficient condition of ambient q-admissibility is also necessary for the fixed set to be an ambient complete sublattice."
+        },
+        "dependencies": "Use v2 §2 equation (1), Lemma 2.4, Corollary 3.5, Proposition 3.11 and Example 4.9. Corollary 4.3(b) and Theorem 2.3 explain the fixed-set and q-hyperconvex subspace formulations. The disproof uses the pinned TrureTuring declaration problem8_6_converse_false.",
+        "domains": "The distance and radii are nonnegative real values, with nonnegativity recorded by hypotheses. A family with an arbitrary index type can be indexed by the range of its triples of center and two radii in X × ℝ × ℝ, which stays in the universe of X.",
+        "evidence": {
+          "audit_sha256": "9d8d4bde8aa040bfe4f71418935e6d2557894b5eda85deef127e580bfadef4d2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db15f1576dccde15923c7dec814df36caaf2639035f700649c7f1fcb6657704a"
+        },
+        "nonvacuity": "The directed unit square is bounded by one and q-hyperconvex by Lemma 2.4. Coordinate swap preserves the directed distance and fixes the complete diagonal. The diagonal is intrinsically q-hyperconvex by retracting any ambient ball intersection point onto it.",
+        "preparer": "site-publication-8f919140e281c90a9ec51a473d3423648d5b4ac7",
+        "reviewer": "site-review-yI4na0dsTRzz5iMgSt2C-6sk4iS1nNRxXnM8n6CLTwo",
+        "source_sha256": "d7cfc793b6a825dd244dc479904c0768d0362f5260c3cafe99723f6224ebc8f9",
+        "target_digest": "c6e3c3dac7482daa53571b865cd5b624384c8fbdb2689d30cacd570165c8af9c"
+      },
       "source": {
         "authors": [
           "Collins Amburo Agyingi",
@@ -35,7 +59,7 @@
         "revision": "8f919140e281c90a9ec51a473d3423648d5b4ac7",
         "sha256": "d7cfc793b6a825dd244dc479904c0768d0362f5260c3cafe99723f6224ebc8f9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c6e3c3dac7482daa53571b865cd5b624384c8fbdb2689d30cacd570165c8af9c"
     }
   }
