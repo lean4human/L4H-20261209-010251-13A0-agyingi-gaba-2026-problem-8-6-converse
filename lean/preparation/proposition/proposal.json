@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a bounded $q$-hyperconvex $T_0$ quasi-metric space $(X,d)$",
+      "id": "bounded-carrier",
+      "lean_fragment": "AgyingiGaba86Target.BoundedT0 dist →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every family of such balls satisfying $d(c_i,c_j)\\le r_i+s_j$ for every ordered pair $i,j$, the balls have a common point",
+      "id": "compatible-ball-families",
+      "lean_fragment": "(∀ j, 0 ≤ r j) → (∀ j, 0 ≤ s j) → (∀ j k, dist (c j) (c k) ≤ r j + s k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\operatorname{Fix}(T)=\\{x\\in X:T(x)=x\\}$ is a complete sublattice of the ambient specialization order",
+      "id": "map-and-fixed-points",
+      "lean_fragment": "∀ f : X → X, (∀ x y, dist (f x) (f y) ≤ dist x y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An ambient complete sublattice contains the supremum and infimum computed in $X$ of every subset of itself, including the empty subset.",
+      "id": "ambient-lattice-closure",
+      "lean_fragment": "∀ A : Set X, A ⊆ S → sSup A ∈ S ∧ sInf A ∈ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set is $q$-admissible in $X$ if it is an intersection of these ambient double balls.",
+      "id": "ambient-admissibility",
+      "lean_fragment": "S = ⋂ j, AgyingiGaba86Target.DoubleBall dist (c j) (r j) (s j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8f919140e281c90a9ec51a473d3423648d5b4ac7",
+  "reading": {
+    "en": {
+      "contribution": "The target states the converse in the final paragraph of Problem 8.6. On the directed unit square, coordinate swap fixes the diagonal. Any ambient double ball containing both diagonal corners contains the square, so the diagonal refutes that implication.",
+      "credit": "Collins Amburo Agyingi and Yaé Ulrich Gaba pose the question and give the directed square, coordinate swap and diagonal in Example 4.9. The pinned TrureTuring dossier and Blueprint give the explicit double-ball obstruction, and the Lean declaration problem8_6_converse_false formalizes it. The relevant TrureTuring commits record Codex as Git author.",
+      "motivation": "Agyingi and Gaba ask whether ambient lattice closure of the fixed points of a nonexpansive map forces a representation by directed distance constraints.",
+      "statement": "Let $T\\colon X\\to X$ be a nonexpansive self-map of a bounded $q$-hyperconvex $T_0$ quasi-metric space $(X,d)$. If $\\operatorname{Fix}(T)=\\{x\\in X:T(x)=x\\}$ is a complete sublattice of the ambient specialization order, must $\\operatorname{Fix}(T)$ be $q$-admissible in $X$?",
+      "title": "Ambient q-admissibility of fixed complete sublattices (Agyingi–Gaba Problem 8.6)"
+    },
+    "zh": {
+      "contribution": "目标对应问题 8.6 末段的逆命题。有向单位正方形上的坐标交换固定对角线。任何包含对角线两个角点的环境双球都包含整个正方形，故对角线否证该逆命题。",
+      "credit": "Collins Amburo Agyingi 与 Yaé Ulrich Gaba 提出该问题，并在例 4.9 给出有向正方形、坐标交换及其对角线不动点集。固定版本的 TrureTuring 档案和 Blueprint 补出双球障碍，声明 problem8_6_converse_false 给出形式化否证。相关 TrureTuring 提交的 Git 作者记录为 Codex。",
+      "motivation": "Agyingi 与 Gaba 询问非扩张自映射的不动点集若对环境格运算封闭，是否必能由环境中的有向距离约束刻画。",
+      "statement": "设 $T\\colon X\\to X$ 是有界 $q$-超凸 $T_0$ 拟度量空间 $(X,d)$ 上的非扩张自映射。若不动点集 $\\operatorname{Fix}(T)=\\{x\\in X:T(x)=x\\}$ 是环境特化序的完备子格，它在 $X$ 中是否必为 $q$-可容许集？",
+      "title": "不动点集为环境完备子格时的 q-可容许性（Agyingi–Gaba 问题 8.6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-010251-13A0-agyingi-gaba-2026-problem-8-6-converse",
+  "review_scope": {
+    "boundary_cases": "Equation (1) explicitly allows the empty family. An empty admissibility intersection is all of X. Empty lattice operations give the ambient bottom and top. They are both fixed by the coordinate swap, so the same witness refutes the question with only nonempty closure as well.",
+    "correspondence": {
+      "conclusion": "The proposed conclusion is that the fixed set itself equals an intersection of double balls centered in the original carrier, with nonnegative radii for both distance directions.",
+      "correspondence": "The freeze retains boundedness, the directed distance laws, the equivalence of zero distance with the lattice order, arbitrary compatible ball families, a nonexpansive self-map, ambient closure of the fixed set, and the necessity direction. Corollary 3.5 supplies the complete lattice structure used in Lean.",
+      "definitions": "The specialization order is the zero relation of the directed distance. Equation (1) uses two independent radii and a compatibility inequality for every ordered pair. The fixed set is the set of points satisfying T(x) = x. Admissibility is an intersection of ambient double balls.",
+      "hypotheses": "The carrier is a bounded q-hyperconvex T₀ quasi-metric space, its order is the specialization order, and T is a nonexpansive self-map. The fixed set is required to contain the ambient suprema and infima of its subsets, with the empty subset included by the stated convention.",
+      "reviewer": "site-review-yI4na0dsTRzz5iMgSt2C-6sk4iS1nNRxXnM8n6CLTwo",
+      "scope": "The target records the last-paragraph implication, with a Type 0 carrier and explicit closure under empty meets and joins. The directed square supplies a counterexample for both this convention and closure under nonempty subsets as in Proposition 3.11. The classification question in the numbered paragraph has a separate scope.",
+      "source_statement": "Agyingi and Gaba ask in the paragraph after Problem 8.6, arXiv v2 p. 18, whether the sufficient condition of ambient q-admissibility is also necessary for the fixed set to be an ambient complete sublattice."
+    },
+    "dependencies": "Use v2 §2 equation (1), Lemma 2.4, Corollary 3.5, Proposition 3.11 and Example 4.9. Corollary 4.3(b) and Theorem 2.3 explain the fixed-set and q-hyperconvex subspace formulations. The disproof uses the pinned TrureTuring declaration problem8_6_converse_false.",
+    "domains": "The distance and radii are nonnegative real values, with nonnegativity recorded by hypotheses. A family with an arbitrary index type can be indexed by the range of its triples of center and two radii in X × ℝ × ℝ, which stays in the universe of X.",
+    "nonvacuity": "The directed unit square is bounded by one and q-hyperconvex by Lemma 2.4. Coordinate swap preserves the directed distance and fixes the complete diagonal. The diagonal is intrinsically q-hyperconvex by retracting any ambient ball intersection point onto it.",
+    "preparer": "site-publication-8f919140e281c90a9ec51a473d3423648d5b4ac7",
+    "reviewer": "site-review-yI4na0dsTRzz5iMgSt2C-6sk4iS1nNRxXnM8n6CLTwo",
+    "source_sha256": "d7cfc793b6a825dd244dc479904c0768d0362f5260c3cafe99723f6224ebc8f9",
+    "target_digest": "c6e3c3dac7482daa53571b865cd5b624384c8fbdb2689d30cacd570165c8af9c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collins Amburo Agyingi",
+      "Yaé Ulrich Gaba"
+    ],
+    "locator": "arXiv:2611.32417v2, §8, printed p. 18, Problem 8.6, last paragraph (“The converse is open.”). See §2 for equation (1) and §3 for Proposition 3.11.",
+    "path": "README.md",
+    "prior_credit": "Agyingi and Gaba pose the converse and give the coordinate-swap fixed set in Example 4.9. TrureTuring’s written refutation derives that every ambient double ball containing both diagonal corners contains the whole square. The pinned dossier, Blueprint and Lean formalization are attributed to Codex in Git history, including commit 6998fdad9f6779202587a218a0f662f1c2057036. The Lean theorem problem8_6_converse_false refutes the universal implication with the same example.",
+    "revision": "8f919140e281c90a9ec51a473d3423648d5b4ac7",
+    "sha256": "d7cfc793b6a825dd244dc479904c0768d0362f5260c3cafe99723f6224ebc8f9"
+  },
+  "source_digest": "d7cfc793b6a825dd244dc479904c0768d0362f5260c3cafe99723f6224ebc8f9",
+  "sources": {
+    "README.md": {
+      "sha256": "d7cfc793b6a825dd244dc479904c0768d0362f5260c3cafe99723f6224ebc8f9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Set.Lattice.Indexed\n\n/-- A bounded, real-valued T₀ quasi-metric on the carrier. -/\ndef AgyingiGaba86Target.BoundedT0 {X : Type} (dist : X → X → ℝ) : Prop :=\n  (∀ x y, 0 ≤ dist x y) ∧\n  (∀ x, dist x x = 0) ∧\n  (∀ x y z, dist x z ≤ dist x y + dist y z) ∧\n  (∀ x y, dist x y = 0 → dist y x = 0 → x = y) ∧\n  ∃ bound : ℝ, ∀ x y, dist x y ≤ bound\n\n/-- A double ball with forward radius r and backward radius s about the center c. -/\ndef AgyingiGaba86Target.DoubleBall {X : Type} (dist : X → X → ℝ) (c : X) (r s : ℝ) : Set X :=\n  {z | dist c z ≤ r ∧ dist z c ≤ s}\n\n/-- Every compatible family of double balls, including the empty family, has a common point. -/\ndef AgyingiGaba86Target.QHyperconvex {X : Type} (dist : X → X → ℝ) : Prop :=\n  ∀ (J : Type) (c : J → X) (r s : J → ℝ),\n    (∀ j, 0 ≤ r j) → (∀ j, 0 ≤ s j) → (∀ j k, dist (c j) (c k) ≤ r j + s k) →\n    ∃ z : X, ∀ j, z ∈ AgyingiGaba86Target.DoubleBall dist (c j) (r j) (s j)\n\n/-- The set is an intersection of ambient double balls with nonnegative radii. -/\ndef AgyingiGaba86Target.QAdmissible {X : Type} (dist : X → X → ℝ) (S : Set X) : Prop :=\n  ∃ (J : Type) (c : J → X) (r s : J → ℝ),\n    (∀ j, 0 ≤ r j) ∧ (∀ j, 0 ≤ s j) ∧\n      S = ⋂ j, AgyingiGaba86Target.DoubleBall dist (c j) (r j) (s j)\n\n/-- Suprema and infima are computed in the ambient lattice, also for the empty set. -/\ndef AgyingiGaba86Target.CompleteAmbientSublattice {X : Type} [CompleteLattice X]\n    (S : Set X) : Prop :=\n  ∀ A : Set X, A ⊆ S → sSup A ∈ S ∧ sInf A ∈ S\n\ndef AgyingiGaba86Target.Fixed {X : Type} (f : X → X) : Set X :=\n  {x | f x = x}\n\n/-- The implication asked about in the last paragraph of Agyingi–Gaba Problem 8.6.\nAn arbitrarily indexed ball family on a small carrier is represented by its set of\n(center, forward radius, backward radius) triples. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type) [CompleteLattice X] (dist : X → X → ℝ),\n    AgyingiGaba86Target.BoundedT0 dist →\n    (∀ x y, dist x y = 0 ↔ x ≤ y) →\n    AgyingiGaba86Target.QHyperconvex dist →\n    ∀ f : X → X, (∀ x y, dist (f x) (f y) ≤ dist x y) →\n      AgyingiGaba86Target.CompleteAmbientSublattice (AgyingiGaba86Target.Fixed f) →\n      AgyingiGaba86Target.QAdmissible dist (AgyingiGaba86Target.Fixed f)\n",
+    "state": "preparing",
+    "target_digest": "c6e3c3dac7482daa53571b865cd5b624384c8fbdb2689d30cacd570165c8af9c"
+  },
+  "target_id": "proposition"
+}

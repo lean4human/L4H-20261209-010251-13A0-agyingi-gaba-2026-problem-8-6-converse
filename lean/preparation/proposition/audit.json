@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The diagonal of d is zero and a positive distance in one direction may coexist with a zero distance in the other. The square attains its bound one.",
+      "clause": "bounded-carrier",
+      "conclusion": "The remaining implication is asked for every carrier of this kind. The square with its directed maximum distance satisfies the entire carrier premise.",
+      "definitions": "BoundedT0 requires nonnegativity, zero diagonal, the directed triangle inequality, separation by the two zero distances, and a single real upper bound for all distances.",
+      "dependencies": "The distance conditions are those of §2. Lemma 2.4 supplies the product-square setting. The formal disproof transfers these conditions from the pinned ordinal-two cube theorem.",
+      "hypotheses": "Boundedness is uniform over the entire carrier and does not impose finiteness or symmetry. QHyperconvex and the specialization-order equivalence are explicit subsequent hypotheses.",
+      "nonvacuity": "The real unit square is nonempty, bounded by one and T₀, since both directed distances vanish precisely when both coordinates agree.",
+      "quantifiers": "The carrier and directed real-valued distance range over all small types with the indicated specialization lattice. The distance conditions quantify over all ordered pairs and triples.",
+      "scope_and_credit": "The bounded ambient setting is the one named by Agyingi and Gaba in Problem 8.6. Example 4.9 supplies the particular carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero radii and the empty index type are permitted, as in §2. The empty family requires a point of X, and duplicate triples have no effect.",
+      "clause": "compatible-ball-families",
+      "conclusion": "The common-point conclusion gives both ball inequalities at every center. Its application is solely to the ambient quasi-metric in the target.",
+      "definitions": "DoubleBall at center c uses dist c z ≤ r and dist z c ≤ s. The two real radii are independently chosen, with the outgoing radius from the first index and incoming radius from the second.",
+      "dependencies": "Section 2 equation (1) supplies the exact radii and ordered-pair condition. Lemma 2.4 supplies the arbitrary-family product result.",
+      "hypotheses": "Both radii must be nonnegative at every index. Representing a large family by the range of its triples preserves all these inequalities by surjectivity.",
+      "nonvacuity": "Lemma 2.4 applies to the directed square for all compatible families. The pinned square proof transfers the arbitrary-family statement through a distance-preserving equivalence.",
+      "quantifiers": "For every family of centers and two functions assigning radii, the compatibility test is made on every ordered pair of indices and one point must work for every index.",
+      "scope_and_credit": "This is Agyingi and Gaba’s ambient q-hyperconvexity predicate, with an explicit representation of family data in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isometry such as coordinate swap qualifies by equality. It fixes both extremal corners and moves (0,1) to (1,0).",
+      "clause": "map-and-fixed-points",
+      "conclusion": "The consequent concerns the same full fixed set. For coordinate swap, f(x) = x holds exactly when the coordinates agree.",
+      "definitions": "Fixed f is the predicate f x = x. Nonexpansiveness compares the directed distance of the images with that of the original ordered pair.",
+      "dependencies": "Section 2 gives the nonexpansive inequality. Example 4.9 gives the map and fixed set. Corollary 4.3(b) gives intrinsic q-hyperconvexity for fixed sets.",
+      "hypotheses": "The only map-specific hypotheses are nonexpansiveness and the stated ambient closure of Fixed f. The source’s comment on radial retractions is an example of sufficiency.",
+      "nonvacuity": "Coordinate swap realizes the map hypothesis on the square. It preserves the maximum because it exchanges the two terms in that maximum.",
+      "quantifiers": "For each admitted carrier the target quantifies over every self-map f, with nonexpansiveness checked on every ordered pair, and forms its entire set of fixed points.",
+      "scope_and_credit": "The map and witness were given by Agyingi and Gaba. TrureTuring uses them to refute the additional implication about ambient admissibility.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Proposition 3.11 treats nonempty bounded subsets. The diagonal also contains the ambient top and bottom, which verifies the freeze’s stronger convention and gives a witness under either convention.",
+      "clause": "ambient-lattice-closure",
+      "conclusion": "The images of any diagonal subset under the two projections coincide. Consequently the coordinatewise extrema of the subset are diagonal, so the full closure hypothesis holds.",
+      "definitions": "The equivalence dist x y = 0 ↔ x ≤ y fixes the specialization order. sSup and sInf are computed in X with its complete lattice structure.",
+      "dependencies": "Corollary 3.5 gives the complete order, Example 3.2(b) gives coordinatewise extrema, and Proposition 3.11 supplies the source context for the converse.",
+      "hypotheses": "Corollary 3.5 gives completeness of the bounded ambient order. The frozen manuscript expressly includes the ambient bottom and top via the empty subset convention.",
+      "nonvacuity": "The fixed diagonal has every point (t,t) for t in the real unit interval, including both ambient extremal corners.",
+      "quantifiers": "For every subset A of the fixed set, including the empty set, both ambient lattice operations are tested. The order is tied to the distance for all x and y.",
+      "scope_and_credit": "The paper’s numbered paragraph juxtaposes sublattice and complete sublattice. The audited implication uses ambient operations and the explicit empty-subset convention in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero radii the same argument applies whenever the requisite corners are members. The empty intersection is all of X, so it also contains (0,1).",
+      "clause": "ambient-admissibility",
+      "conclusion": "For every z the zero distances d(bottom,z) and d(z,top), together with the triangle inequality, make each ball containing both corners contain z. The intersection would then contain (0,1), contradicting exact equality with the fixed diagonal.",
+      "definitions": "An intersection uses the original distance and ambient centers. Intrinsic q-hyperconvexity of the fixed set concerns a distinct property with centers in the subspace.",
+      "dependencies": "The original paragraph specifies intersections of double balls by Proposition 3.11. TrureTuring’s pinned Blueprint Theorem 1.2 and Lean theorem establish the explicit obstruction using the source example.",
+      "hypotheses": "The family need only represent the fixed set via the two inequalities. If such a family represented the diagonal, each ball would contain the two opposite corners.",
+      "nonvacuity": "The diagonal is a proper fixed subset, with the two corners inside and (0,1) outside. Projecting to the first coordinate twice also exhibits it as an intrinsically q-hyperconvex retract.",
+      "quantifiers": "The conclusion asks for the existence of an arbitrary family with centers in X and independent nonnegative real radii whose intersection is exactly the fixed set.",
+      "scope_and_credit": "This is the necessity direction singled out by Agyingi and Gaba. The pinned TrureTuring commits recording the double-ball argument and its Lean proof list Codex as author.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db15f1576dccde15923c7dec814df36caaf2639035f700649c7f1fcb6657704a",
+  "repository": "lean4human/L4H-20261209-010251-13A0-agyingi-gaba-2026-problem-8-6-converse",
+  "reviewer_operation": "site-review-yI4na0dsTRzz5iMgSt2C-6sk4iS1nNRxXnM8n6CLTwo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v2 last paragraph after Problem 8.6 explicitly asks whether ambient q-admissibility is necessary. The freeze keeps the bounded directed real quasi-metric, ambient arbitrary-family q-hyperconvexity, nonexpansive self-map, the entire fixed set, its ambient lattice closure, and the asserted ambient double-ball representation. Corollary 3.5 supplies the complete ambient order and a range of ball triples preserves arbitrary families on a small carrier. The freeze makes the empty-subset convention explicit. The source square with coordinate swap has a fixed diagonal containing both ambient extrema and closed under every ambient infimum and supremum. The pinned refutation supplies the additional double-ball argument, excluding even this stronger closure hypothesis. The v2 author line names Collins Amburo Agyingi and Yaé Ulrich Gaba. Example 4.9 credits them for the witness, and the frozen attribution credits the later explicit written and formal refutation to the TrureTuring commits.",
+  "source_digest": "d7cfc793b6a825dd244dc479904c0768d0362f5260c3cafe99723f6224ebc8f9",
+  "target_id": "proposition"
+}
